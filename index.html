@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <title>HEARING POINT BD</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #05111a;
+            color: #ffffff;
+            font-family: "Manrope", sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Header --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 50px;
+            background-color: #00263b;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-area img {
+            height: 32px;
+        }
+
+        .logo-area h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #a5dfff, #2192cf, #a5dfff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            animation: shineText 5s linear infinite;
+        }
+
+        @keyframes shineText {
+            to { background-position: 200% center; }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            border-left: 2px solid #dff4ff;
+            display: flex;
+            justify-content: center;
+            flex: 1;
+            width: 200px;
+            position: relative;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 15px 25px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: #a5dfff;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            transform: translateX(-50%);
+        }
+
+        nav ul li a:hover {
+            color: #a5dfff;
+        }
+
+        nav ul li a:hover::after {
+            width: 40%;
+        }
+
+        /* --- Hero Section --- */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            background: linear-gradient(to bottom, #c0e9ff, #0984c7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease-out both;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: #e0e0e0;
+            font-weight: 500;
+            margin: 0 auto 70px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* --- Grid --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            animation: fadeInUp 1.2s ease-out 0.5s both;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card img {
+            width: 100%;
+            height: 380px; 
+            object-fit: cover;
+            border-radius: 20px;
+            display: block;
+        }
+
+        .text-middle {
+            padding: 0 30px;
+            border-left: 2px solid #dff4ff;
+            border-right: 2px solid #dff4ff;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .text-middle h3 {
+            font-size: 1.9rem;
+            line-height: 1.2;
+            color: #66c8ff;
+            margin-bottom: 20px;
+        }
+
+        .text-middle p {
+            font-size: 1rem;
+            color: #c5ebff;
+            font-weight: 400;
+        }
+
+        /* --- Buttons --- */
+        .btn-wrapper {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .align-left { justify-content: flex-start; }
+        .align-right { justify-content: flex-end; }
+
+        .btn {
+            display: inline-block;
+            border: 2px solid #dff4ff;
+            color: #dff4ff;
+            padding: 10px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(223, 244, 255, 0.3), transparent);
+            transition: all 0.6s;
+            z-index: -1;
+        }
+
+        .btn:hover::before { left: 100%; }
+
+        .btn:hover {
+            background-color: #dff4ff;
+            color: #020b14;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 200, 255, 0.2);
+        }
+
+        .scroll-footer {
+            margin-top: 60px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #5bb0ff;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(5px); }
+            100% { opacity: 0.5; transform: translateY(0); }
+        }
+
+        /* --- Inventory Section Style --- */
+        .inventory-section {
+            padding: 80px 40px;
+            max-width: 1600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .inventory-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .inventory-header p {
+            color: #a5dfff;
+            margin-bottom: 40px;
+            max-width: 800px;
+        }
+
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .inventory-card {
+            background-color: #0a1924;
+            padding: 40px 30px;
+            border-radius: 25px;
+            border-left: 4px solid #0984c7;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .inventory-card:hover {
+            transform: translateY(-5px);
+            background-color: #0d212f;
+        }
+
+        .inventory-card img {
+            width: 160px;
+            height: auto;
+            margin-bottom: 25px;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.5));
+        }
+
+        .inventory-card h4 {
+            font-size: 2.2rem;
+            color: #2192cf;
+            margin-bottom: 10px;
+        }
+
+        .inventory-card h5 {
+            font-size: 1.1rem;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .inventory-card p {
+            font-size: 0.95rem;
+            color: #a0abb4;
+            line-height: 1.5;
+        }
+
+        /* --- RESPONSIVE MOBILE ADJUSTMENTS --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                width: auto;
+                border-left: none;
+            }
+
+            nav ul li a {
+                padding: 10px;
+                font-size: 0.7rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+                margin-bottom: 40px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .card img {
+                height: 250px;
+            }
+
+            .text-middle {
+                border-left: none;
+                border-right: none;
+                border-top: 1px solid #dff4ff;
+                border-bottom: 1px solid #dff4ff;
+                padding: 30px 0;
+            }
+
+            .btn-wrapper {
+                justify-content: center !important;
+            }
+
+            .inventory-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .inventory-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .inventory-card {
+                align-items: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <img src="./Assets/Logo ear.png" alt="Logo">
+            <h1>HEARING POINT BD</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Hearing Aids</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2 class="hero-title">Rediscover the Joy of Sound</h2>
+        <p class="hero-subtitle">Bangladesh's trusted destination for advanced hearing diagnostics and world-class hearing aid</p>
+
+        <div class="content-grid">
+            <div class="card">
+                <img src="./Assets/Title photo 1.png" alt="Audiologist with child">
+                <div class="btn-wrapper align-left">
+                    <a href="#" class="btn">Explore Premium Devices</a>
+                </div>
+            </div>
+
+            <div class="text-middle">
+                <h3>Rediscover the Joy of Crystal-Clear Sound with Hearing Point BD</h3>
+                <p>Experience life's most beautiful moments with advanced digital hearing aids and expert audiology testing. We provide personalized care and modern solutions to help you reconnect with the world seamlessly and comfortably.</p>
+            </div>
+
+            <div class="card">
+                <img src="./Assets/Title photo 3.png" alt="Hearing Aid Device">
+                <div class="btn-wrapper align-right">
+                    <a href="#" class="btn">Meet Our Specialists</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-footer">Scroll to Explore</div>
+    </div>
+
+    <section class="inventory-section">
+        <div class="inventory-header">
+            <h2>Hearing Aid Varieties</h2>
+            <p>We highly suggest visiting a certified BAA specialist for a professional evaluation before selecting your auditory or cochlear enhancement devices.</p>
+        </div>
+
+        <div class="inventory-grid">
+            <div class="inventory-card">
+                <img src="./Assets/ric.png" alt="RIC style">
+                <h4>RIC</h4>
+                <h5>Receiver in Canal</h5>
+                <p>Features a discreet external speaker housed within the ear. Ideal for comfort across various loss levels.</p>
+            </div>
+            <div class="inventory-card">
+                <img src="./Assets/iic.png" alt="IIC style">
+                <h4>IIC</h4>
+                <h5>Invisible in Canal</h5>
+                <p>Our most covert option, resting deep within the ear. Perfect for those seeking total aesthetic discretion.</p>
+            </div>
+            <div class="inventory-card">
+                <img src="./Assets/ite.png" alt="ITE style">
+                <h4>ITE</h4>
+                <h5>In the Ear</h5>
+                <p>Specifically molded to fit your unique ear shape. Offers easy handling and covers mild to severe needs.</p>
+            </div>
+            <div class="inventory-card">
+                <img src="./Assets/itc.png" alt="ITC style">
+                <h4>ITC</h4>
+                <h5>In the Canal</h5>
+                <p>Balanced design that sits partially in the canal. Provides a compact profile with easy accessibility.</p>
+            </div>
+            <div class="inventory-card">
+                <img src="./Assets/cic.png" alt="CIC style">
+                <h4>CIC</h4>
+                <h5>Completely in Canal</h5>
+                <p>Designed to fit entirely inside the passage. A nearly undetectable solution for moderate hearing assistance.</p>
+            </div>
+            <div class="inventory-card">
+                <img src="./Assets/bte.png" alt="BTE style">
+                <h4>BTE</h4>
+                <h5>Behind the Ear</h5>
+                <p>The most versatile style, resting behind the ear. Delivers maximum power and advanced technological features.</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
